@@ -44,6 +44,15 @@ var _pending_text:     String  = ""
 var _awaiting_text:    bool    = false
 var _text_click_pos:   Vector2 = Vector2.ZERO
 
+
+# ── Grid snapping helper ──────────────────────────────────────────────────────
+func _snap_to_grid(pos: Vector2) -> Vector2:
+	var step_x := canvas_size.x / float(grid_cells)
+	var step_y := canvas_size.y / float(grid_cells)
+	var snapped_x := round(pos.x / step_x) * step_x
+	var snapped_y := round(pos.y / step_y) * step_y
+	return Vector2(snapped_x, snapped_y)
+
 # ── Lifecycle ─────────────────────────────────────────────────────────────────
 func _ready() -> void:
 	custom_minimum_size = canvas_size
@@ -73,7 +82,10 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		_handle_mouse_button(event)
 	elif event is InputEventMouseMotion and _is_drawing:
-		_cur_pos = event.position
+		if current_tool == Tool.LINE or current_tool == Tool.RECT or current_tool == Tool.FILLED_RECT:
+			_cur_pos = _snap_to_grid(event.position)
+		else:
+			_cur_pos = event.position
 		queue_redraw()
 
 
@@ -83,8 +95,8 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 
 	if event.pressed:
 		_is_drawing = true
-		_start_pos  = event.position
-		_cur_pos    = event.position
+		_start_pos  = _snap_to_grid(event.position) if current_tool == Tool.LINE or current_tool == Tool.RECT or current_tool == Tool.FILLED_RECT else event.position
+		_cur_pos    = _start_pos
 
 		if current_tool == Tool.FREEHAND or current_tool == Tool.ERASER:
 			_freehand = PackedVector2Array()
