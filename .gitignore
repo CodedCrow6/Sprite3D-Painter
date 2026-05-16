@@ -1,1 +1,32 @@
-Nothing should be ignored in this case, as only a single source code file was modified and no build artifacts, dependencies, or temporary files were detected.
+```
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+.MF
+tags
+TAGS
+.IDEAssistant
+.DS_Store
+Thumbs.db
+```
